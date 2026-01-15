@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="cssweb.css">
+    <style>
+        .cart-container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .item-details {
+            flex: 1;
+        }
+        
+        .item-price {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .remove-btn {
+            background-color: #ff4444;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        
+        .remove-btn:hover {
+            background-color: #cc0000;
+        }
+        
+        .cart-total {
+            text-align: right;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 20px;
+            border-top: 2px solid #333;
+        }
+        
+        .checkout-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            float: right;
+        }
+        
+        .checkout-btn:hover {
+            background-color: #45a049;
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .back-btn {
+            background-color: #008CBA;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .back-btn:hover {
+            background-color: #007399;
+        }
+    </style>
+</head>
+<body class="productsbody">
+    <div class="cart-container">
+        <a href="products.html" class="back-btn">← Back to Products</a>
+        <h1>Shopping Cart</h1>
+        
+        <div id="cartItems"></div>
+        
+        <div id="emptyMessage" class="empty-cart">
+            Your cart is empty. <a href="products.html">Continue shopping</a>
+        </div>
+        
+        <div id="cartSummary" style="display:none;">
+            <div class="cart-total">
+                Total: $<span id="totalPrice">0.00</span>
+            </div>
+            <button class="checkout-btn" onclick="openOrderForm()">Proceed to Checkout</button>
+            <div style="clear: both;"></div>
+        </div>
+    </div>
+
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderForm()">&times;</span>
+            <h2>Order Information</h2>
+            <form id="orderForm">
+                <input type="text" placeholder="Full Name" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number" required>
+                <input type="text" placeholder="Address" required>
+                <input type="text" placeholder="City" required>
+                <input type="text" placeholder="Zip Code" required>
+                <button type="submit">Complete Order</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function displayCart() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            let cartItemsDiv = document.getElementById('cartItems');
+            let emptyMessage = document.getElementById('emptyMessage');
+            let cartSummary = document.getElementById('cartSummary');
+            
+            if (cart.length === 0) {
+                cartItemsDiv.innerHTML = '';
+                emptyMessage.style.display = 'block';
+                cartSummary.style.display = 'none';
+                return;
+            }
+            
+            emptyMessage.style.display = 'none';
+            cartSummary.style.display = 'block';
+            
+            let html = '';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                html += `
+                    <div class="cart-item">
+                        <div class="item-details">
+                            <strong>${item.name}</strong><br>
+                            <span class="item-price">$${item.price.toFixed(2)}</span>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${index})">Remove</button>
+                    </div>
+                `;
+                total += item.price;
+            });
+            
+            cartItemsDiv.innerHTML = html;
+            document.getElementById('totalPrice').textContent = total.toFixed(2);
+        }
+        
+        function removeFromCart(index) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart.splice(index, 1);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            displayCart();
+        }
+        
+        function openOrderForm() {
+            document.getElementById("orderModal").style.display = "block";
+        }
+
+        function closeOrderForm() {
+            document.getElementById("orderModal").style.display = "none";
+        }
+
+        // Close modal when clicking outside of it
+        window.onclick = function(event) {
+            var modal = document.getElementById("orderModal");
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+
+        // Handle form submission
+        document.getElementById("orderForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            // Clear the cart completely
+            localStorage.removeItem('cart');
+            
+            // Show success message
+            alert("Order placed successfully! Your cart has been cleared.");
+            
+            // Close the modal
+            closeOrderForm();
+            
+            // Reset the form
+            document.getElementById("orderForm").reset();
+            
+            // Refresh the cart display
+            displayCart();
+        });
+        
+        // Display cart when page loads
+        displayCart();
+    </script>
+
+    <div class="contact-block" id="contactBlock">
+        <button class="contact-close" onclick="toggleContact()">x</button>
+        <h4>Contact Us</h4>
+        <p><strong>Phone:</strong> (123) 456-7890</p>
+        <p><strong>Email:</strong> info@capsswag.com</p>
+        <p><strong>Address:</strong> 123 Yalong St, Fashion City, FC 12345</p>
+    </div>
+
+    <button class="contact-toggle" id="contactToggle" onclick="toggleContact()" style="display:none;">📞 Contact</button>
+
+    <script>
+        function toggleContact() {
+            const contactBlock = document.getElementById('contactBlock');
+            const contactToggle = document.getElementById('contactToggle');
+            
+            if (contactBlock.style.display === 'none') {
+                contactBlock.style.display = 'block';
+                contactToggle.style.display = 'none';
+            } else {
+                contactBlock.style.display = 'none';
+                contactToggle.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>

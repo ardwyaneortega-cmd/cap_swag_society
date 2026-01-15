@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CSS Products </title>
+    <link rel="stylesheet" href="cssweb.css">
+</head>
+<body class="productsbody">
+    <div class="header-buttons">
+        <a href="index.html" class="nav-btn">
+            <img src="Image/homecap.png" class="nav-icon" alt="Home Icon">
+        </a>
+        <a href="cart.html" class="nav-btn">
+            <img src="Image/viewcart.png" class="nav-icon" alt="View Cart Icon">
+        </a>
+    </div>
+    <h1 class="productsh1"> Cap Swag Society </h1>
+    
+    <div class="search-container">
+        <input type="text" id="searchInput" class="search-bar" placeholder="Search products (e.g., cap, trucker, beanie)..." onkeyup="searchProducts()">
+    </div>
+    
+    <h3 class="productsh3"> Check out our stylish fitted caps! </h3>
+
+<div class="images-row1" >
+    <div class="product-card">
+            <div class="image-wrapper">
+                <img src = "Image/cap1.jpg" class="cap1">
+                <div class="tooltip"><strong>Fitted Cap 1</strong><br>$29.99<br>Premium quality fitted cap</div>
+            </div>
+        <button onclick="addToCart('Fitted Cap 1', 29.99)" class="add-to-cart-btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+            <div class="image-wrapper">
+                <img src = "Image/cap2.jpg" class="cap2">
+                <div class="tooltip"><strong>Fitted Cap 2</strong><br>$29.99<br>Premium quality fitted cap</div>
+            </div>
+        <button onclick="addToCart('Fitted Cap 2', 29.99)" class="add-to-cart-btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+            <div class="image-wrapper">
+                <img src = "Image/cap3.jpg" class="cap3">
+                <div class="tooltip"><strong>Fitted Cap 3</strong><br>$29.99<br>Premium quality fitted cap</div>
+            </div>
+        <button onclick="addToCart('Fitted Cap 3', 29.99)" class="add-to-cart-btn">Add to Cart</button>
+    </div>
+</div>
+
+<h3 class="productsh3"> Check out our awesome trucker hats! </h3>
+
+<div class="images-row2" >
+<div class="product-card">
+        <div class="image-wrapper">
+            <img src = "Image/trucker1.jpg" class="trucker1">
+            <div class="tooltip"><strong>Trucker Hat 1</strong><br>$34.99<br>Awesome trucker style hat</div>
+        </div>
+    <button onclick="addToCart('Trucker Hat 1', 34.99)" class="add-to-cart-btn">Add to Cart</button>
+</div>
+
+<div class="product-card">
+        <div class="image-wrapper">
+            <img src = "Image/trucker2.jpg" class="trucker2">
+            <div class="tooltip"><strong>Trucker Hat 2</strong><br>$34.99<br>Awesome trucker style hat</div>
+        </div>
+    <button onclick="addToCart('Trucker Hat 2', 34.99)" class="add-to-cart-btn">Add to Cart</button>
+</div>
+
+<div class="product-card">
+        <div class="image-wrapper">
+            <img src = "Image/trucker3.jpg" class="trucker3">
+            <div class="tooltip"><strong>Trucker Hat 3</strong><br>$34.99<br>Awesome trucker style hat</div>
+        </div>
+    <button onclick="addToCart('Trucker Hat 3', 34.99)" class="add-to-cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<h3 class="productsh3"> Check out our coldest beanies! </h3>
+<div class="images-row3" >
+<div class="product-card">
+        <div class="image-wrapper">
+            <img src = "Image/beanie1.jpg" class="beanie1">
+            <div class="tooltip"><strong>Beanie 1</strong><br>$24.99<br>Keep warm with this cozy beanie</div>
+        </div>
+    <button onclick="addToCart('Beanie 1', 24.99)" class="add-to-cart-btn">Add to Cart</button>
+</div>
+
+<div class="product-card">
+        <div class="image-wrapper">
+            <img src = "Image/beanie2.jpg" class="beanie2">
+            <div class="tooltip"><strong>Beanie 2</strong><br>$24.99<br>Keep warm with this cozy beanie</div>
+        </div>
+    <button onclick="addToCart('Beanie 2', 24.99)" class="add-to-cart-btn">Add to Cart</button>
+</div>
+
+<div class="product-card">
+        <div class="image-wrapper">
+            <img src = "Image/beanie3.jpg" class="beanie3">
+            <div class="tooltip"><strong>Beanie 3</strong><br>$24.99<br>Keep warm with this cozy beanie</div>
+        </div>
+    <button onclick="addToCart('Beanie 3', 24.99)" class="add-to-cart-btn">Add to Cart</button>
+</div>
+</div>
+
+<script>
+function addToCart(productName, price) {
+    // Retrieve existing cart from localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    
+    // Add product to cart
+    cart.push({
+        name: productName,
+        price: price,
+        dateAdded: new Date().toISOString()
+    });
+    
+    // Save cart back to localStorage
+    localStorage.setItem('cart', JSON.stringify(cart));
+    
+    // Show confirmation
+    alert(productName + ' added to cart!');
+}
+
+function searchProducts() {
+    const searchInput = document.getElementById('searchInput').value.toLowerCase();
+    const productCards = document.querySelectorAll('.product-card');
+    const sections = document.querySelectorAll('.images-row1, .images-row2, .images-row3');
+    const headings = document.querySelectorAll('h3.productsh3');
+    
+    // Hide/show product cards
+    productCards.forEach(card => {
+        const tooltip = card.querySelector('.tooltip').textContent.toLowerCase();
+        
+        if (tooltip.includes(searchInput)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+    
+    // Hide/show section headings based on visible products
+    sections.forEach((section, index) => {
+        const visibleCards = section.querySelectorAll('.product-card[style="display: block"], .product-card:not([style*="display: none"])');
+        const hasVisibleProducts = Array.from(section.querySelectorAll('.product-card')).some(card => card.style.display !== 'none');
+        
+        if (headings[index]) {
+            headings[index].style.display = hasVisibleProducts ? 'block' : 'none';
+        }
+    });
+}
+
+// Intersection Observer for scroll animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, {
+    threshold: 0.1
+});
+
+// Observe all product cards
+document.querySelectorAll('.product-card').forEach(card => {
+    observer.observe(card);
+});
+</script>
+
+    <div class="contact-block" id="contactBlock">
+        <button class="contact-close" onclick="toggleContact()">x</button>
+        <h4>Contact Us</h4>
+        <p><strong>Phone:</strong> (123) 456-7890</p>
+        <p><strong>Email:</strong> info@capsswag.com</p>
+        <p><strong>Address:</strong> 123 Yalong St, Fashion City, FC 12345</p>
+    </div>
+
+    <button class="contact-toggle" id="contactToggle" onclick="toggleContact()" style="display:none;">📞 Contact</button>
+
+    <script>
+        function toggleContact() {
+            const contactBlock = document.getElementById('contactBlock');
+            const contactToggle = document.getElementById('contactToggle');
+            
+            if (contactBlock.style.display === 'none') {
+                contactBlock.style.display = 'block';
+                contactToggle.style.display = 'none';
+            } else {
+                contactBlock.style.display = 'none';
+                contactToggle.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+
+</html>

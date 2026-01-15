@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cap Swag Society </title>
+    <link rel="stylesheet" href="cssweb.css">
+</head>
+<body class="webbody">
+    <h1 class="webh1"> Cap Swag Society</h1>      
+    <h3 class="webh3"> We don't follow trends. We cap them. </h3>
+    <p class="webp"> <b>Cap Swag Society</b> is a cool hat shop that sells high-quality caps with serious style. <br>
+    We offer baseball caps, snapbacks, fitted hats, and trucker styles made from soft cotton, durable wool blends, and comfortable materials. Every cap is built to look good and feel great all day. <br>
+    Our designs are clean and bold, from simple logos to sharp embroidery, perfect for anyone who wants their hat to stand out without trying too hard. <br>
+    This is more than just hats. It's for people who love great headwear and want to rep that confident, put-together look. <br>
+    <b>Caps on. Swag up. Welcome to the Society. </b>
+    </p>
+
+    <div class="content-wrapper">
+        <img src = "Image/model1.jpg" class="model" alt="Cap model">
+        
+        <div class="right-section">
+            <div class="intro">
+                <img src="Image/cap1.jpg" alt="Fitted Cap 1">
+                <img src="Image/trucker1.jpg" alt="Trucker Hat 1">
+                <img src="Image/beanie1.jpg" alt="Beanie Hat 1">
+            </div>
+            
+            <div class="btn-container">
+                <a href="products.html" class="btn" role="button" aria-label="View products">View Products</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="contact-block" id="contactBlock">
+        <button class="contact-close" onclick="toggleContact()">x</button>
+        <h4>Contact Us</h4>
+        <p><strong>Phone:</strong> (123) 456-7890</p>
+        <p><strong>Email:</strong> info@capsswag.com</p>
+        <p><strong>Address:</strong> 123 Yalong St, Fashion City, FC 12345</p>
+    </div>
+
+    <button class="contact-toggle" id="contactToggle" onclick="toggleContact()" style="display:none;">📞 Contact</button>
+
+    <script>
+        function toggleContact() {
+            const contactBlock = document.getElementById('contactBlock');
+            const contactToggle = document.getElementById('contactToggle');
+            
+            if (contactBlock.style.display === 'none') {
+                contactBlock.style.display = 'block';
+                contactToggle.style.display = 'none';
+            } else {
+                contactBlock.style.display = 'none';
+                contactToggle.style.display = 'block';
+            }
+        }
+    </script>
+
+</body>
+</html>
